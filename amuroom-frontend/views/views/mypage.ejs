@@ -1,0 +1,30 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8"><title>마이페이지</title></head><body>
+<%- include('partials/header') %>
+<h1>마이페이지</h1>
+<p>게시글: <%= stats.postCount %> / 총 방문: <%= stats.totalVisits %> / 오늘 방문: <%= stats.todayVisits %></p>
+
+<h2>소셜 간편 가입 (연락처 제외)</h2>
+<form method="POST" action="/auth/social">
+  <select name="provider"><option>KAKAO</option><option>NAVER</option><option>GOOGLE</option></select>
+  <input name="name" required placeholder="이름" />
+  <input name="nickname" required placeholder="별명(닉네임)" />
+  <select name="gender"><option value="M">남</option><option value="F">여</option><option value="N">기타</option></select>
+  <input name="birthDate" type="date" required />
+  <button type="submit">가입/로그인</button>
+</form>
+
+<h2>프로필 수정</h2>
+<form method="POST" action="/mypage/profile">
+  <input name="name" value="<%= profile.name %>" placeholder="이름" />
+  <input name="nickname" value="<%= profile.nickname %>" placeholder="별명" />
+  <input name="birthDate" type="date" value="<%= profile.birthDate || '' %>" />
+  <button type="submit">저장</button>
+</form>
+
+<h2>연락처 인증 (마이페이지 전용)</h2>
+<form method="POST" action="/mypage/phone-verify">
+  <input name="phone" value="<%= profile.phone || '' %>" placeholder="연락처" />
+  <input name="code" placeholder="인증번호" />
+  <button type="submit">인증하기</button>
+</form>
+</body></html>

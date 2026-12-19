@@ -1,0 +1,18 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8"><title>AMUROOM</title></head><body>
+<%- include('partials/header') %>
+<h1>AMUROOM</h1>
+<p><%= main.greeting %></p>
+<section><h2>최근 독백</h2><p><%= main.latestMonologue?.content || '없음' %></p></section>
+<section><h2>최근 대화</h2><p><%= main.latestChat?.content || '없음' %></p></section>
+<section>
+  <h2>오늘의 수고 메모</h2>
+  <p><%= main.randomNote?.content || '없음' %></p>
+  <form method="POST" action="/notes">
+    <input name="content" maxlength="120" required placeholder="짧은 메모" />
+    <button type="submit">등록</button>
+  </form>
+</section>
+<section><h2>지금 열리는 모임</h2><a href="/workshops">목록 보기</a></section>
+<section><h2>오늘의 베스트 상담사</h2><a href="/counselors">상담사 보기</a></section>
+<section><h2>기업 광고 · 관련 기관</h2><a href="/lounge?section=RESEARCH">소식 보기</a></section>
+</body></html>

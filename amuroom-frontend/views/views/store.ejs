@@ -1,0 +1,5 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8"><title>상품</title></head><body>
+<%- include('partials/header') %>
+<h1>상품 구매</h1>
+<ul><% products.forEach(pr => { %><li><%= pr.name %> — <%= pr.price %>원</li><% }) %></ul>
+</body></html>

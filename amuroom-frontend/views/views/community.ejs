@@ -1,0 +1,48 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8"><title><%= type %></title></head><body>
+<%- include('partials/header') %>
+<h1>커뮤니티: <%= type %></h1>
+<form method="POST" action="/community/<%= type.toLowerCase() %>" enctype="multipart/form-data">
+  <input name="title" required placeholder="제목" />
+  <textarea name="content" required placeholder="내용"></textarea>
+  <input type="file" name="images" accept="image/*" multiple />
+  <button type="submit">작성</button>
+</form>
+<% posts.forEach(p => { %>
+  <article data-id="<%= p.id %>">
+    <h3><%= p.title %></h3>
+    <p><%= p.content %></p>
+    <% (p.images || []).forEach(url => { %><img src="http://localhost:8080<%= url %>" width="200" /><% }) %>
+    <div>
+      <button onclick="react(<%= p.id %>,'HEART')">하트 <span class="h"><%= p.heartCount || 0 %></span></button>
+      <button onclick="react(<%= p.id %>,'STAR')">별 <span class="s"><%= p.starCount || 0 %></span></button>
+      <% if (p.allowReply !== false) { %>
+        <form class="cmt" data-post="<%= p.id %>"><input name="content" placeholder="댓글/답글" /><button>등록</button></form>
+      <% } else { %>
+        <span>독백글(답장 차단)</span>
+      <% } %>
+    </div>
+  </article>
+<% }) %>
+<script>
+const API = '<%= apiBase %>';
+const UID = <%= uid %>;
+async function react(postId, type) {
+  const r = await fetch(`${API}/posts/${postId}/reactions`, {
+    method: 'POST', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ userId: UID, type })
+  }).then(x => x.json());
+  const el = document.querySelector(`[data-id="${postId}"]`);
+  el.querySelector('.h').textContent = r.heartCount;
+  el.querySelector('.s').textContent = r.starCount;
+}
+document.querySelectorAll('.cmt').forEach(f => f.addEventListener('submit', async e => {
+  e.preventDefault();
+  const res = await fetch(`${API}/posts/${f.dataset.post}/comments`, {
+    method: 'POST', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ userId: UID, content: f.content.value })
+  });
+  if (res.status === 403) alert('독백글은 답장을 받지 않습니다.');
+  f.reset();
+}));
+</script>
+</body></html>

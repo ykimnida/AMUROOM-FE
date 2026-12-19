@@ -1,0 +1,9 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8"><title>휴식·소식</title></head><body>
+<%- include('partials/header') %>
+<h1>휴식 및 아무룸 소식 (<%= section %>)</h1>
+<a href="/lounge?section=NEWS">뉴스</a> | <a href="/lounge?section=STOCK">주식</a> |
+<a href="/lounge?section=COOK">요리</a> | <a href="/lounge?section=HOBBY">취미</a> |
+<a href="/lounge?section=RESEARCH">연구결과</a> | <a href="/lounge?section=SHARING">피해자나눔</a> |
+<a href="/lounge?section=SEMINAR">세미나후기</a>
+<ul><% posts.forEach(p => { %><li><strong><%= p.title %></strong>: <%= p.content %></li><% }) %></ul>
+</body></html>

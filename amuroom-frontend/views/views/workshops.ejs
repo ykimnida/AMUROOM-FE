@@ -1,0 +1,9 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8"><title>모임·지도</title></head><body>
+<%- include('partials/header') %>
+<h1>워크숍·대면 모임</h1>
+<ul><% workshops.forEach(w => { %><li><%= w.title %> (<%= w.currentCount %>/<%= w.capacity %>)</li><% }) %></ul>
+<h2>위치·지도</h2>
+<ul><% places.forEach(p => { %>
+  <li><%= p.name %> — <%= p.desc %> <a href="https://map.kakao.com/link/map/<%= encodeURIComponent(p.name) %>,<%= p.lat %>,<%= p.lng %>" target="_blank">카카오맵</a></li>
+<% }) %></ul>
+</body></html>

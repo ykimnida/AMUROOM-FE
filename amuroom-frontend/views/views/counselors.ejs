@@ -1,0 +1,9 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8"><title>상담·기관</title></head><body>
+<%- include('partials/header') %>
+<h1>상담·정신의학과 기관</h1>
+<a href="/counselors?specialty=ALL">전체</a> |
+<a href="/counselors?specialty=TRAUMA">트라우마</a> |
+<a href="/counselors?specialty=PSYCHOLOGY">심리상담</a> |
+<a href="/counselors?specialty=PSYCHIATRY">정신의학과</a>
+<ul><% counselors.forEach(c => { %><li><strong><%= c.name %></strong> (<%= c.orgName %>) - <%= c.specialty %></li><% }) %></ul>
+</body></html>
